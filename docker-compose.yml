@@ -1,0 +1,27 @@
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: interviewprep-mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    restart: unless-stopped
+
+  # Optional local MySQL 8 container if not using native Windows MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: interviewprep-mysql
+    profiles: ["mysql"]
+    environment:
+      MYSQL_DATABASE: interview_prep_db
+      MYSQL_USER: interview_prep_app
+      MYSQL_PASSWORD: change_me_app_password
+      MYSQL_ROOT_PASSWORD: change_me_root_password
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - interviewprep_mysql_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  interviewprep_mysql_data:
